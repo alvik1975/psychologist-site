@@ -85,7 +85,9 @@
   /* Путь */
   .path-title{margin:64px 0 26px}
   .path{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
-  .path::before{content:"";position:absolute;top:27px;left:10%;right:10%;height:2px;background:var(--accent);opacity:.6}
+  .path::before,.path::after{content:"";position:absolute;top:27px;left:10%;right:10%;height:2px}
+  .path::before{background:var(--line)}
+  .path::after{background:var(--accent);transform:scaleX(var(--p,0));transform-origin:left center}
   .path li{text-align:center;position:relative}
   .path .ico{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;position:relative;z-index:1;transition:background .3s}
   .path li.lit .ico{background:var(--bg2)}
@@ -166,12 +168,18 @@
   .success{text-align:center;padding:12px 0}
   .success .ok{width:56px;height:56px;border-radius:50%;background:var(--bg2);color:var(--primary);font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 
+  /* v2: кнопка внизу экрана телефона */
+  .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,247,242,.96);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(43,38,32,.06);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+  .mbar.show{transform:none;visibility:visible}
+  .mbar .btn{width:100%;min-height:52px}
+
   /* Появление блоков */
   .js .reveal{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
   .js .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .js .reveal{opacity:1;transform:none;transition:none}
+    .path{--p:1!important}
     *{transition:none!important}
   }
 
@@ -199,7 +207,11 @@
     .worklist{grid-template-columns:1fr}
     .formats{grid-template-columns:1fr}
     .path{grid-template-columns:1fr;gap:0}
-    .path::before{top:28px;bottom:28px;left:27px;right:auto;width:2px;height:auto}
+    .path::before,.path::after{top:28px;bottom:28px;left:27px;right:auto;width:2px;height:auto}
+    .path::after{transform:scaleY(var(--p,0));transform-origin:center top}
+    body{padding-bottom:84px}
+    .mbar{display:block}
+    body.bar-on header.top .btn.small{visibility:hidden}
     .path li{display:grid;grid-template-columns:56px 1fr;column-gap:16px;text-align:left;padding-bottom:22px}
     .path .ico{margin:0;grid-row:span 2}
     .path strong{padding-top:4px}
@@ -467,9 +479,14 @@
       <button class="linkbtn" type="button" id="privacyBtn" style="padding:0;min-height:auto;font-size:15px">Политика конфиденциальности</button>
     </div>
     <div>Не заменяет медицинскую помощь. Срочная помощь: 112.</div>
-    <div>© 2026 · Демонстрационная версия · v1 (07.12.2026)</div>
+    <div>© 2026 · Демонстрационная версия · v2 (07.12.2026)</div>
   </div>
 </footer>
+
+<!-- v2: кнопка внизу экрана телефона -->
+<div class="mbar" id="mbar">
+  <button class="btn" type="button" data-bot="sticky">Первый шаг — анкета, 5 минут</button>
+</div>
 
 <!-- Окно -->
 <div class="overlay" id="overlay" aria-hidden="true">
@@ -639,6 +656,34 @@
     var so=new IntersectionObserver(function(en){en.forEach(function(x){x.target.classList.toggle('lit',x.isIntersecting)})},{rootMargin:'-40% 0px -40% 0px'});
     steps.forEach(function(el){so.observe(el)});
   }
+
+  /* v2: линия пути заполняется при прокрутке */
+  var path=document.getElementById('path');
+  function fillPath(){
+    if(reduce){path.style.setProperty('--p',1);return}
+    var r=path.getBoundingClientRect(), vh=window.innerHeight;
+    var p=(vh*0.65-r.top)/r.height; p=Math.max(0,Math.min(1,p));
+    path.style.setProperty('--p',p.toFixed(3));
+  }
+
+  /* v2: кнопка внизу экрана телефона */
+  var bar=document.getElementById('mbar');
+  var heroBtn=document.querySelector('.hero .btn'), final=document.querySelector('.final');
+  function updBar(){
+    var vh=window.innerHeight;
+    var heroGone=heroBtn.getBoundingClientRect().bottom<0;
+    var fr=final.getBoundingClientRect(); var finalSeen=fr.top<vh&&fr.bottom>0;
+    var show=heroGone&&!finalSeen&&!overlay.classList.contains('open');
+    bar.classList.toggle('show',show);
+    document.body.classList.toggle('bar-on',show);
+  }
+
+  var ticking=false;
+  function onScroll(){ if(ticking) return; ticking=true; requestAnimationFrame(function(){ticking=false;fillPath();updBar()}) }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  new MutationObserver(updBar).observe(overlay,{attributes:true,attributeFilter:['class']});
+  fillPath(); updBar();
 })();
 </script>
 </body>
