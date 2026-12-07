@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Александр Мисаченко — психолог, гипнолог, регрессолог</title>
+<meta name="description" content="Помогаю навести порядок во внутренней системе: найти скрытые блоки, отпустить напряжение и вернуть ясное управление своей жизнью. Демонстрационная версия сайта.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#FAF7F2; --bg2:#F1EADF; --card:#FFFDF9;
+    --text:#2B2620; --muted:#6A6058; --head:#2E2720;
+    --primary:#4A5A3F; --primary-hover:#3B4932;
+    --accent:#A8794A; --sage:#8A9A78; --line:#E2D8C8;
+    --error:#B3261E; --radius:16px;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--primary)}
+  h1,h2,h3{font-family:var(--serif);color:var(--head);font-weight:normal;line-height:1.2}
+  h2{font-size:clamp(28px,4vw,38px);margin-bottom:12px}
+  h3{font-size:21px;margin-bottom:6px}
+  p{max-width:65ch}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:80px 0}
+  section.alt{background:var(--bg2)}
+  .lead{color:var(--muted);margin-bottom:36px}
+  .eyebrow{display:block;width:48px;height:2px;background:var(--accent);margin-bottom:18px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* Демо-плашка */
+  .demo-bar{background:var(--bg2);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .demo-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+  .demo-bar button{background:none;border:0;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;min-width:44px;min-height:40px}
+
+  /* Шапка */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.94);backdrop-filter:blur(6px);transition:box-shadow .2s}
+  header.top.scrolled{box-shadow:0 2px 12px rgba(43,38,32,.08)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{font-family:var(--serif);font-size:20px;color:var(--head);text-decoration:none}
+  nav.anchors{display:flex;gap:26px;align-items:center}
+  nav.anchors a{color:var(--text);text-decoration:none;font-size:16px}
+  nav.anchors a:hover{color:var(--primary)}
+
+  /* Кнопки */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:#fff;border:0;border-radius:999px;font:600 17px/1.2 var(--sans);padding:16px 28px;min-height:52px;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s}
+  .btn:hover{background:var(--primary-hover)}
+  .btn:active{transform:translateY(1px)}
+  .btn.small{font-size:15px;padding:10px 18px;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+  .btn.ghost:hover{background:rgba(74,90,63,.08)}
+  .linkbtn{background:none;border:0;color:var(--primary);font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0;min-height:44px}
+  .cta-note{font-size:15px;color:var(--muted);margin-top:10px}
+  .cta{margin-top:28px}
+
+  /* Первый экран */
+  .hero{padding:56px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(34px,5vw,54px)}
+  .roles{font-size:18px;color:#86592C;letter-spacing:.04em;margin:10px 0 20px}
+  .hero .sub{font-size:20px;margin-bottom:12px}
+  .facts{font-size:16px;color:var(--muted);margin-bottom:28px}
+  .photo{border-radius:var(--radius);border:1px solid var(--accent);padding:6px;background:var(--card);width:340px;justify-self:end}
+  .photo img{border-radius:12px;aspect-ratio:1/1;object-fit:cover;width:100%;height:auto}
+
+  /* Узнаёте себя */
+  .quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:8px 0 44px}
+  .quote{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;font-family:var(--serif);font-size:19px;line-height:1.45;position:relative}
+  .quote::before{content:"“";position:absolute;top:-14px;left:18px;font-size:56px;color:var(--accent);line-height:1}
+  .worklist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+  .worklist li{padding-left:26px;position:relative}
+  .worklist li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--sage)}
+
+  /* Три уровня */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .level{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px}
+  .level .num{font-family:var(--serif);font-size:40px;color:var(--accent);line-height:1}
+  .level .sub2{color:var(--primary);font-weight:600;margin:2px 0 10px;font-size:16px}
+  .level .tools{font-size:15px;color:var(--muted);margin-top:12px;font-style:italic}
+
+  /* Путь */
+  .path-title{margin:64px 0 26px}
+  .path{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
+  .path::before{content:"";position:absolute;top:27px;left:10%;right:10%;height:2px;background:var(--accent);opacity:.6}
+  .path li{text-align:center;position:relative}
+  .path .ico{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;position:relative;z-index:1;transition:background .3s}
+  .path li.lit .ico{background:var(--bg2)}
+  .path svg{width:26px;height:26px;stroke:var(--primary);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .path strong{display:block;font-family:var(--serif);font-weight:normal;font-size:20px;color:var(--head)}
+  .path span{font-size:15px;color:var(--muted);display:block}
+
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+  .principle{border-left:3px solid var(--sage);padding:4px 0 4px 18px}
+  .principle b{display:block;font-family:var(--serif);font-weight:normal;font-size:20px;color:var(--head)}
+  .principle p{font-size:16px;color:var(--muted)}
+
+  /* Обо мне */
+  .about{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;align-items:start}
+  .about .photo{justify-self:start;width:100%;max-width:300px}
+  .about p{margin-bottom:16px}
+  .edu{list-style:none;margin:20px 0 12px}
+  .edu li{padding:10px 0;border-bottom:1px solid var(--line)}
+  details.alledu{margin-top:8px}
+  details.alledu summary{cursor:pointer;color:var(--primary);min-height:44px;display:flex;align-items:center;font-size:16px}
+  details.alledu ul{list-style:disc;padding-left:22px;font-size:16px;color:var(--muted)}
+
+  /* Форматы */
+  .formats{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:32px}
+  .format{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
+  .format .meta{font-size:16px;color:var(--muted);margin:4px 0 12px}
+  .format .price{color:var(--head);font-weight:600}
+  .gets{list-style:none;margin:10px 0 28px}
+  .gets li{padding-left:28px;position:relative;margin-bottom:6px}
+  .gets li::before{content:"";position:absolute;left:2px;top:.45em;width:14px;height:8px;border-left:2px solid var(--sage);border-bottom:2px solid var(--sage);transform:rotate(-45deg)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .limits{border:1.5px solid var(--accent);border-radius:var(--radius);padding:22px 24px;background:var(--card)}
+  .limits h3{font-size:19px}
+  .demo-note{font-size:14px;color:var(--muted);margin-top:18px}
+
+  /* Отзывы */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .review{background:var(--card);border:1px dashed var(--accent);border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+  .badge{align-self:flex-start;font-size:13px;background:var(--bg2);color:var(--muted);border-radius:999px;padding:4px 12px}
+  .review blockquote{font-family:var(--serif);font-size:18px;line-height:1.5}
+  .review cite{font-style:normal;color:var(--muted);font-size:15px}
+
+  /* FAQ */
+  .faq{max-width:820px}
+  .qa{border-bottom:1px solid var(--line)}
+  .qa button{width:100%;text-align:left;background:none;border:0;font:inherit;color:var(--head);font-family:var(--serif);font-size:20px;padding:20px 40px 20px 0;cursor:pointer;position:relative;min-height:56px}
+  .qa button::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:26px;color:var(--accent)}
+  .qa button[aria-expanded="true"]::after{content:"–"}
+  .qa .ans{padding:0 0 20px;color:var(--muted)}
+  .final{margin-top:72px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:48px 40px;text-align:center}
+  .final p{margin:0 auto}
+
+  footer{padding:40px 0 56px;font-size:15px;color:var(--muted);border-top:1px solid var(--line)}
+  footer .wrap{display:grid;gap:8px}
+  footer .row{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+  /* Окно */
+  .overlay{position:fixed;inset:0;background:rgba(43,38,32,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .overlay.open{display:flex}
+  .dialog{background:var(--bg);border-radius:20px;max-width:520px;width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:32px 28px 26px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+  .dialog h2{font-size:26px;padding-right:36px}
+  .dialog p{margin-bottom:12px}
+  .close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:28px;color:var(--muted);cursor:pointer;border-radius:50%}
+  .dialog .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .tag{font-size:13px;color:#8C8277;margin-top:16px}
+  form .field{margin-bottom:16px}
+  label{display:block;font-size:16px;margin-bottom:6px;color:var(--head)}
+  input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+  input[type=text]:focus,textarea:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(74,90,63,.18)}
+  textarea{min-height:96px;resize:vertical}
+  .counter{font-size:13px;color:#8C8277;text-align:right}
+  .err{color:var(--error);font-size:14px;margin-top:4px;display:none}
+  .invalid input[type=text],.invalid textarea{border-color:var(--error)}
+  .invalid .err{display:block}
+  .check{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+  .check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--primary)}
+  .hint{font-size:14px;color:var(--muted);background:var(--bg2);border-radius:10px;padding:10px 12px;margin-bottom:16px}
+  .success{text-align:center;padding:12px 0}
+  .success .ok{width:56px;height:56px;border-radius:50%;background:var(--bg2);color:var(--primary);font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+
+  /* Появление блоков */
+  .js .reveal{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;transition:none}
+    *{transition:none!important}
+  }
+
+  /* Планшет и телефон */
+  @media (max-width: 900px){
+    nav.anchors a{display:none}
+    .quotes{grid-template-columns:1fr 1fr}
+    .levels,.reviews,.principles{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr;gap:28px}
+    .two{grid-template-columns:1fr}
+  }
+  @media (max-width: 640px){
+    body{font-size:17px}
+    section{padding:56px 0}
+    .wrap{padding:0 18px}
+    .hero{padding:18px 0 48px}
+    .hero .wrap{grid-template-columns:1fr;gap:16px}
+    .hero .photo{order:-1;width:160px;justify-self:center;padding:4px}
+    .hero .text{text-align:center}
+    .hero .sub{font-size:18px}
+    .roles{margin:6px 0 12px;font-size:16px}
+    .facts{margin-bottom:18px;font-size:15px}
+    .hero .btn{width:100%}
+    .quotes{grid-template-columns:1fr;gap:22px}
+    .worklist{grid-template-columns:1fr}
+    .formats{grid-template-columns:1fr}
+    .path{grid-template-columns:1fr;gap:0}
+    .path::before{top:28px;bottom:28px;left:27px;right:auto;width:2px;height:auto}
+    .path li{display:grid;grid-template-columns:56px 1fr;column-gap:16px;text-align:left;padding-bottom:22px}
+    .path .ico{margin:0;grid-row:span 2}
+    .path strong{padding-top:4px}
+    .final{padding:36px 22px}
+    .final .btn{width:100%}
+    .brand{font-size:18px}
+    .dialog{padding:28px 20px 22px}
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- 0. Плашка «Демо» -->
+<div class="demo-bar" id="demoBar" role="note">
+  <div class="wrap">
+    <span>Демонстрационная версия сайта. Цены условные, формы ничего не отправляют.</span>
+    <button type="button" aria-label="Скрыть плашку" onclick="document.getElementById('demoBar').remove()">×</button>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#hero">Александр Мисаченко</a>
+    <nav class="anchors" aria-label="Разделы">
+      <a href="#approach">Подход</a>
+      <a href="#about">Обо мне</a>
+      <a href="#formats">Форматы</a>
+      <a href="#faq">Вопросы</a>
+      <button class="btn small" type="button" data-bot="header">Первый шаг</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 1. Первый экран -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="text">
+      <h1>Александр Мисаченко</h1>
+      <p class="roles">психолог · гипнолог · регрессолог</p>
+      <p class="sub">Помогаю навести порядок во внутренней системе: найти скрытые блоки, отпустить напряжение и вернуть ясное управление своей жизнью.</p>
+      <p class="facts">Онлайн по видео · Сессия — 90 минут</p>
+      <button class="btn" type="button" data-bot="hero">Первый шаг — анкета, 5 минут</button>
+      <p class="cta-note">Бесплатно и ни к чему не обязывает. Ответы видит только Александр.</p>
+      <button class="linkbtn" type="button" data-form>Нет Telegram? Напишите на e-mail</button>
+    </div>
+    <div class="photo">
+      <img src="photo-alexandr.jpg" width="716" height="720" alt="Александр Мисаченко за столиком в кафе, в светлом свитере, спокойно смотрит в камеру">
+    </div>
+  </div>
+</section>
+
+<!-- 2. Узнаёте себя? -->
+<section class="alt" id="recognize">
+  <div class="wrap reveal">
+    <span class="eyebrow"></span>
+    <h2>Узнаёте себя?</h2>
+    <div class="quotes">
+      <div class="quote">Я застрял и не понимаю, куда двигаться дальше</div>
+      <div class="quote">Одна и та же ситуация повторяется в моей жизни снова и снова</div>
+      <div class="quote">У меня есть цели, но тело и состояние сопротивляются</div>
+      <div class="quote">Я потерял связь со своими смыслами</div>
+    </div>
+    <h3>С чем я работаю</h3>
+    <ul class="worklist">
+      <li>Повторяющиеся сценарии и подсознательные блоки</li>
+      <li>Потеря ориентиров, поиск своего дела и большие перемены в жизни</li>
+      <li>Телесные зажимы, внутреннее напряжение, восстановление сил</li>
+      <li>Сложные жизненные ситуации, семейные и родовые сценарии</li>
+      <li>Переход от реакции на события к спокойному, осознанному выбору</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. Подход -->
+<section id="approach">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow"></span>
+      <h2>Мой подход: три уровня работы</h2>
+      <p class="lead">Я соединяю системную логику, работу с телом и глубокую работу с подсознанием. Каждая ситуация раскладывается по полочкам, без размытых формулировок.</p>
+    </div>
+    <div class="levels reveal">
+      <article class="level">
+        <div class="num">1</div>
+        <h3>Уровень Полёта</h3>
+        <div class="sub2">тело и ощущения</div>
+        <p>Отпускаем физическое напряжение, учимся слышать отклик тела и возвращаемся в ресурсное состояние.</p>
+        <p class="tools">Инструменты: телесно-ориентированные практики, дыхание.</p>
+      </article>
+      <article class="level">
+        <div class="num">2</div>
+        <h3>Уровень Личности</h3>
+        <div class="sub2">причины и план</div>
+        <p>С помощью системных алгоритмов и метафорических ассоциативных карт находим скрытые причины ситуации и составляем понятный пошаговый план для жизни.</p>
+        <p class="tools">Инструменты: МАК, НЛП, регрессия, гипноз.</p>
+      </article>
+      <article class="level">
+        <div class="num">3</div>
+        <h3>Уровень Творца</h3>
+        <div class="sub2">смыслы и устойчивость</div>
+        <p>Смотрим на ситуацию не как на ошибку, а как на урок и ресурс. Возвращаем себе позицию автора своей жизни и внутреннюю устойчивость.</p>
+      </article>
+    </div>
+
+    <h3 class="path-title reveal">Как проходит работа: 5 шагов</h3>
+    <ol class="path" id="path">
+      <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><strong>Анкета</strong><span>5 минут в Telegram-боте: вы коротко описываете запрос.</span></li>
+      <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg></div><strong>Первая сессия</strong><span>Разбираем ситуацию, формулируем цель и план. Вы решаете, продолжать ли.</span></li>
+      <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8c3 0 7 1 7 4M19 8c-3 0-7 1-7 4M6 16c2 0 6 0 6-4M18 16c-2 0-6 0-6-4"/></svg></div><strong>Работа на трёх уровнях</strong><span>Подбираю инструменты под ваш запрос.</span></li>
+      <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg></div><strong>Итоги</strong><span>Сверяем результат с целью, которую поставили в начале.</span></li>
+      <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><strong>Поддержка</strong><span>Через 3 и 14 дней бот спросит, как у вас дела.</span></li>
+    </ol>
+
+    <div class="principles reveal">
+      <div class="principle"><b>Бережно и без давления</b><p>Без критики и спешки. Остановиться можно в любой момент.</p></div>
+      <div class="principle"><b>Системно</b><p>Понятная логика вместо абстрактных обещаний.</p></div>
+      <div class="principle"><b>Честно</b><p>Если вашему запросу нужен врач, я скажу об этом прямо.</p></div>
+    </div>
+    <div class="cta reveal">
+      <button class="btn" type="button" data-bot="method">Первый шаг — анкета, 5 минут</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Обо мне -->
+<section class="alt" id="about">
+  <div class="wrap about reveal">
+    <div class="photo">
+      <img src="photo-alexandr-office.jpg" width="560" height="560" alt="Александр Мисаченко в рабочем кабинете, в тёмном костюме, на фоне книжных полок">
+    </div>
+    <div>
+      <span class="eyebrow"></span>
+      <h2>Обо мне</h2>
+      <p>Я работаю на стыке системного анализа и глубокой работы с подсознанием. По первой профессии я инженер, поэтому люблю ясную логику и понятные шаги.</p>
+      <p>Я знаю, что такое замкнутый круг, внутренний зажим и потеря ориентиров в период больших перемен: этот путь я прошёл лично и продолжаю каждый день применять этот опыт.</p>
+      <p>Для меня важно не просто дать временное облегчение, а помочь вам встать в позицию автора своей жизни.</p>
+      <p>Как коуч помогаю поставить цель и дойти до неё по понятным шагам.</p>
+      <h3 style="margin-top:28px">Обучение</h3>
+      <ul class="edu">
+        <li>Психологическое образование</li>
+        <li>Академия подсознания</li>
+        <li>«Вселенская терапия» Л. Б. Тальписа</li>
+        <li>Телесно-ориентированная терапия, НЛП, регрессология, гипноз, метафорические ассоциативные карты</li>
+      </ul>
+      <details class="alledu">
+        <summary>Всё обучение</summary>
+        <ul>
+          <li>Психологическое образование</li>
+          <li>Академия подсознания</li>
+          <li>«Вселенская терапия» Л. Б. Тальписа</li>
+          <li>Академия парапсихологии</li>
+          <li>Курсы: телесно-ориентированная терапия, НЛП, регрессология, гипноз, метафорические ассоциативные карты</li>
+          <li>[Другие курсы — дополнить]</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Форматы -->
+<section id="formats">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow"></span>
+      <h2>Форматы работы</h2>
+      <p class="lead">Онлайн по видео. Очные встречи — по договорённости. Перенести встречу можно за 24 часа.</p>
+    </div>
+    <div class="formats reveal">
+      <article class="format">
+        <h3>Сессия «Архивная разгрузка»</h3>
+        <p class="meta">90 минут · <span class="price">5 000 ₽</span></p>
+        <p>Проработка одного конкретного запроса.</p>
+      </article>
+      <article class="format">
+        <h3>Консультация по самопознанию</h3>
+        <p class="meta">60 минут · <span class="price">3 500 ₽</span></p>
+        <p>Работа с подсознательными структурами и вопросами о себе.</p>
+      </article>
+    </div>
+    <div class="two reveal">
+      <div>
+        <h3>Сколько нужно встреч</h3>
+        <p style="margin-bottom:24px">Это зависит от запроса. После первой сессии вы будете понимать, что делать дальше, и я скажу честно, сколько встреч может понадобиться.</p>
+        <h3>Что вы можете получить</h3>
+        <ul class="gets">
+          <li>Ясность: почему возникла ситуация и что с ней делать</li>
+          <li>Больше спокойствия и контакта с телом</li>
+          <li>Понимание своих ресурсов и опору на себя</li>
+        </ul>
+        <h3>Конфиденциальность</h3>
+        <p>Всё, что вы рассказываете, остаётся между нами. Я не передаю ваши данные третьим лицам.</p>
+      </div>
+      <aside class="limits">
+        <h3>С чем я не работаю</h3>
+        <p>Я не заменяю врача и психиатра. Не работаю с острыми психическими состояниями и зависимостями в активной фазе.</p>
+        <p style="margin-top:10px">Если вы думаете о том, чтобы причинить себе вред, пожалуйста, обратитесь за срочной помощью: <strong>112</strong>.</p>
+      </aside>
+    </div>
+    <p class="demo-note">Цены условные, демонстрационные.</p>
+  </div>
+</section>
+
+<!-- 6. Отзывы -->
+<section class="alt" id="reviews">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow"></span>
+      <h2>Что говорят клиенты</h2>
+      <p class="lead">Ниже образцы. Они будут заменены реальными отзывами с согласия клиентов.</p>
+    </div>
+    <div class="reviews reveal">
+      <figure class="review">
+        <span class="badge">Образец отзыва</span>
+        <blockquote>Пришла с ощущением, что хожу по кругу в отношениях. За три встречи увидела, откуда этот сценарий, и впервые почувствовала, что могу выбирать иначе.</blockquote>
+        <figcaption><cite>[Имя О.]</cite></figcaption>
+      </figure>
+      <figure class="review">
+        <span class="badge">Образец отзыва</span>
+        <blockquote>Было постоянное напряжение и ощущение, что топчусь на месте. Прояснилось, что именно меня держит, и появился понятный план на ближайший месяц.</blockquote>
+        <figcaption><cite>[Имя К.]</cite></figcaption>
+      </figure>
+      <figure class="review">
+        <span class="badge">Образец отзыва</span>
+        <blockquote>Шёл скептиком, по совету друга. Понравилось, что всё объяснено по шагам и без давления. Стало понятнее, куда двигаться дальше.</blockquote>
+        <figcaption><cite>[Имя С.]</cite></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Вопросы и первый шаг -->
+<section id="faq">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow"></span>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq reveal" id="faqList">
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="a1" id="q1">Я скептически отношусь к таким методам. Мне подойдёт?</button><div class="ans" id="a1" role="region" aria-labelledby="q1" hidden>Да. Скептицизм не мешает. На первой сессии я объясню, что и зачем мы делаем, а вы решите, подходит ли вам это.</div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Чем это отличается от обычной психотерапии?</button><div class="ans" id="a2" role="region" aria-labelledby="q2" hidden>Мы не только разговариваем, но и работаем с телом и образами. Подход короче и практичнее. Если вам нужна длительная терапия или помощь врача, я скажу об этом.</div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="a3" id="q3">Что если я не почувствую пользы?</button><div class="ans" id="a3" role="region" aria-labelledby="q3" hidden>Скажите об этом на встрече. Мы разберём, что не так, или я порекомендую другого специалиста.</div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="a4" id="q4">Кто увидит мои ответы в анкете?</button><div class="ans" id="a4" role="region" aria-labelledby="q4" hidden>Только я. Ответы нужны, чтобы подготовиться к встрече, и никому не передаются. Удалить их можно по первой просьбе.</div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="a5" id="q5">Гипноз — это безопасно? Я буду всё контролировать?</button><div class="ans" id="a5" role="region" aria-labelledby="q5" hidden>Вы остаётесь в сознании и можете остановить процесс в любой момент.</div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="a6" id="q6">Как оплатить и перенести встречу?</button><div class="ans" id="a6" role="region" aria-labelledby="q6" hidden>[Способы оплаты — будут добавлены]. Перенести встречу можно за 24 часа.</div></div>
+    </div>
+
+    <div class="final reveal">
+      <h2>Вы в точке выбора?</h2>
+      <p>Если вы чувствуете внутренний зажим или не понимаете, куда двигаться дальше, — давайте бережно разберём вашу ситуацию. Начните с короткой анкеты: это бесплатно и ни к чему не обязывает.</p>
+      <div class="cta"><button class="btn" type="button" data-bot="final">Первый шаг — анкета, 5 минут</button></div>
+      <button class="linkbtn" type="button" data-form>Нет Telegram? Напишите на e-mail</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Александр Мисаченко · психолог, гипнолог, регрессолог</div>
+    <div class="row">
+      <span>Telegram: [@username]</span>
+      <span>E-mail: [name@example.com]</span>
+      <button class="linkbtn" type="button" id="privacyBtn" style="padding:0;min-height:auto;font-size:15px">Политика конфиденциальности</button>
+    </div>
+    <div>Не заменяет медицинскую помощь. Срочная помощь: 112.</div>
+    <div>© 2026 · Демонстрационная версия · v1 (07.12.2026)</div>
+  </div>
+</footer>
+
+<!-- Окно -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" id="dialog">
+    <button class="close" type="button" aria-label="Закрыть окно" id="dlgClose">×</button>
+
+    <div id="viewBot" hidden>
+      <h2 id="dlgTitle">Здесь откроется бот «Проводник»</h2>
+      <p>В рабочей версии кнопка ведёт в Telegram, где бот задаст 5–7 коротких вопросов.</p>
+      <p><strong>Это демонстрация: переход и анкета отключены.</strong></p>
+      <div class="actions">
+        <button class="btn" type="button" data-close>Понятно</button>
+        <button class="btn ghost" type="button" id="toForm">Написать на e-mail</button>
+      </div>
+      <p class="tag">Метка кнопки: <span id="botTag"></span></p>
+    </div>
+
+    <div id="viewForm" hidden>
+      <h2 id="formTitle">Написать Александру</h2>
+      <p class="hint">Не пишите здесь о диагнозах и лекарствах — это обсудим лично.</p>
+      <form id="demoForm" novalidate>
+        <div class="field" id="f-name">
+          <label for="name">Как к вам обращаться</label>
+          <input type="text" id="name" name="name" autocomplete="given-name" maxlength="50" aria-describedby="e-name">
+          <div class="err" id="e-name">Введите имя: от 2 до 50 символов.</div>
+        </div>
+        <div class="field" id="f-contact">
+          <label for="contact">E-mail или Telegram</label>
+          <input type="text" id="contact" name="contact" autocomplete="email" inputmode="email" placeholder="name@example.com или @username" aria-describedby="e-contact">
+          <div class="err" id="e-contact">Укажите e-mail (name@example.com) или Telegram (@username).</div>
+        </div>
+        <div class="field" id="f-msg">
+          <label for="msg">Коротко о запросе <span style="color:var(--muted);font-size:14px">(необязательно)</span></label>
+          <textarea id="msg" name="msg" maxlength="500" aria-describedby="msgCount"></textarea>
+          <div class="counter" id="msgCount">0 / 500</div>
+        </div>
+        <div class="field" id="f-consent">
+          <label class="check"><input type="checkbox" id="consent" aria-describedby="e-consent"> <span>Я согласен(на) на обработку моих данных для ответа на обращение. <button type="button" class="linkbtn" data-privacy style="padding:0;min-height:auto;font-size:15px">Политика конфиденциальности</button></span></label>
+          <div class="err" id="e-consent">Нужно согласие на обработку данных.</div>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Отправить</button>
+      </form>
+    </div>
+
+    <div id="viewDone" hidden>
+      <div class="success">
+        <div class="ok" aria-hidden="true">✓</div>
+        <h2 id="doneTitle" style="padding-right:0">Демо-версия: данные не отправлены и нигде не сохранены.</h2>
+        <p>В рабочей версии Александр ответит вам в течение [24 часов].</p>
+        <div class="actions" style="justify-content:center"><button class="btn" type="button" data-close>Закрыть</button></div>
+      </div>
+    </div>
+
+    <div id="viewPrivacy" hidden>
+      <h2 id="privTitle">Политика конфиденциальности</h2>
+      <p>Будет добавлена до запуска рабочей версии.</p>
+      <div class="actions"><button class="btn" type="button" data-close>Понятно</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ДЕМО: этот скрипт ничего не отправляет и не сохраняет.
+   Нет сетевых запросов, нет cookies и localStorage. */
+(function(){
+  var overlay=document.getElementById('overlay'), dialog=document.getElementById('dialog');
+  var views={bot:'viewBot',form:'viewForm',done:'viewDone',privacy:'viewPrivacy'};
+  var titles={bot:'dlgTitle',form:'formTitle',done:'doneTitle',privacy:'privTitle'};
+  var opener=null;
+
+  function show(name){
+    Object.keys(views).forEach(function(k){document.getElementById(views[k]).hidden=(k!==name)});
+    dialog.setAttribute('aria-labelledby',titles[name]);
+    var first=dialog.querySelector('#'+views[name]+' input, #'+views[name]+' .btn');
+    setTimeout(function(){(first||dialog.querySelector('.close')).focus()},20);
+  }
+  function open(name,btn){
+    opener=btn||document.activeElement;
+    overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    show(name);
+  }
+  function close(){
+    overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    if(opener&&opener.focus) opener.focus();
+  }
+
+  document.querySelectorAll('[data-bot]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById('botTag').textContent='?start='+b.getAttribute('data-bot');
+      open('bot',b);
+    });
+  });
+  document.querySelectorAll('[data-form]').forEach(function(b){b.addEventListener('click',function(){resetForm();open('form',b)})});
+  document.getElementById('privacyBtn').addEventListener('click',function(e){open('privacy',e.currentTarget)});
+  dialog.addEventListener('click',function(e){
+    if(e.target.closest('[data-close]')) close();
+    if(e.target.closest('[data-privacy]')) show('privacy');
+  });
+  document.getElementById('toForm').addEventListener('click',function(){resetForm();show('form')});
+  document.getElementById('dlgClose').addEventListener('click',close);
+  overlay.addEventListener('click',function(e){if(e.target===overlay) close()});
+  document.addEventListener('keydown',function(e){
+    if(!overlay.classList.contains('open')) return;
+    if(e.key==='Escape'){close();return}
+    if(e.key==='Tab'){
+      var f=Array.prototype.filter.call(dialog.querySelectorAll('button,input,textarea,a[href]'),function(el){return el.offsetParent!==null&&!el.disabled});
+      if(!f.length) return;
+      var a=f[0], z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+    }
+  });
+
+  /* Форма */
+  var form=document.getElementById('demoForm'), msg=document.getElementById('msg'), cnt=document.getElementById('msgCount');
+  msg.addEventListener('input',function(){cnt.textContent=msg.value.length+' / 500'});
+  var checks={
+    'f-name':function(){var v=document.getElementById('name').value.trim();return v.length>=2&&v.length<=50},
+    'f-contact':function(){var v=document.getElementById('contact').value.trim();return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||/^@[A-Za-z0-9_]{5,32}$/.test(v)},
+    'f-consent':function(){return document.getElementById('consent').checked}
+  };
+  function setInvalid(id,bad){
+    var f=document.getElementById(id); f.classList.toggle('invalid',bad);
+    var inp=f.querySelector('input'); if(inp) inp.setAttribute('aria-invalid',bad?'true':'false');
+  }
+  Object.keys(checks).forEach(function(id){
+    var inp=document.getElementById(id).querySelector('input');
+    ['input','change'].forEach(function(ev){inp.addEventListener(ev,function(){
+      if(document.getElementById(id).classList.contains('invalid')&&checks[id]()) setInvalid(id,false);
+    })});
+  });
+  function resetForm(){form.reset();cnt.textContent='0 / 500';Object.keys(checks).forEach(function(id){setInvalid(id,false)})}
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); /* ДЕМО: никакой отправки */
+    var firstBad=null;
+    Object.keys(checks).forEach(function(id){var bad=!checks[id]();setInvalid(id,bad);if(bad&&!firstBad)firstBad=id});
+    if(firstBad){document.getElementById(firstBad).querySelector('input').focus();return}
+    resetForm();
+    show('done');
+  });
+
+  /* FAQ: открыт максимум один вопрос */
+  var qs=document.querySelectorAll('#faqList .qa button');
+  qs.forEach(function(b){
+    b.addEventListener('click',function(){
+      var willOpen=b.getAttribute('aria-expanded')!=='true';
+      qs.forEach(function(o){o.setAttribute('aria-expanded','false');document.getElementById(o.getAttribute('aria-controls')).hidden=true});
+      if(willOpen){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}
+    });
+  });
+
+  /* Тень у шапки */
+  var top=document.getElementById('top');
+  window.addEventListener('scroll',function(){top.classList.toggle('scrolled',window.scrollY>8)},{passive:true});
+
+  /* Появление блоков и подсветка шагов пути */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=document.querySelectorAll('.reveal');
+  var steps=document.querySelectorAll('#path li');
+  if(reduce||!('IntersectionObserver' in window)){
+    items.forEach(function(el){el.classList.add('in')});
+  }else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+    items.forEach(function(el){io.observe(el)});
+    var so=new IntersectionObserver(function(en){en.forEach(function(x){x.target.classList.toggle('lit',x.isIntersecting)})},{rootMargin:'-40% 0px -40% 0px'});
+    steps.forEach(function(el){so.observe(el)});
+  }
+})();
+</script>
+</body>
+</html>
