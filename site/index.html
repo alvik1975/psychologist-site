@@ -6,6 +6,13 @@
 <title>Александр Мисаченко — психолог, гипнолог, регрессолог</title>
 <meta name="description" content="Помогаю навести порядок во внутренней системе: найти скрытые блоки, отпустить напряжение и вернуть ясное управление своей жизнью. Демонстрационная версия сайта.">
 <meta name="robots" content="noindex">
+<!-- Превью в мессенджерах (Telegram, WhatsApp). После публикации добавить:
+     <meta property="og:url" content="ПОЛНЫЙ_АДРЕС_САЙТА/">
+     <meta property="og:image" content="ПОЛНЫЙ_АДРЕС_САЙТА/photo-alexandr.jpg"> -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Александр Мисаченко — психолог, гипнолог, регрессолог">
+<meta property="og:description" content="Помогаю навести порядок во внутренней системе: найти скрытые блоки, отпустить напряжение и вернуть ясное управление своей жизнью.">
 <style>
   :root{
     --bg:#FAF7F2; --bg2:#F1EADF; --card:#FFFDF9;
@@ -40,11 +47,31 @@
   /* Шапка */
   header.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.94);backdrop-filter:blur(6px);transition:box-shadow .2s}
   header.top.scrolled{box-shadow:0 2px 12px rgba(43,38,32,.08)}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  header.top > .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
   .brand{font-family:var(--serif);font-size:20px;color:var(--head);text-decoration:none}
   nav.anchors{display:flex;gap:26px;align-items:center}
   nav.anchors a{color:var(--text);text-decoration:none;font-size:16px}
   nav.anchors a:hover{color:var(--primary)}
+  .hright{display:flex;align-items:center;gap:26px}
+  /* v3: меню-«бургер» */
+  .burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;border-radius:10px;position:relative;flex:none}
+  .burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--head);border-radius:2px;transition:transform .2s,opacity .2s}
+  .burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .mnav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(43,38,32,.10);padding:8px 0 20px}
+  .mnav .wrap{display:flex;flex-direction:column}
+  .mnav a{font-family:var(--serif);font-size:21px;color:var(--head);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);min-height:48px}
+  .mnav a:hover{color:var(--primary)}
+  .mnav .btn{margin-top:18px}
+  .mnav.open{animation:menuIn .2s ease}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  /* v3: кнопка «наверх» */
+  .totop{position:fixed;right:20px;bottom:24px;z-index:25;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--primary);box-shadow:0 4px 14px rgba(43,38,32,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,bottom .25s}
+  .totop.show{opacity:1;visibility:visible;transform:none}
+  .totop:hover{background:var(--bg2)}
+  .totop svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
   /* Кнопки */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:#fff;border:0;border-radius:999px;font:600 17px/1.2 var(--sans);padding:16px 28px;min-height:52px;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s}
@@ -160,6 +187,13 @@
   textarea{min-height:96px;resize:vertical}
   .counter{font-size:13px;color:#8C8277;text-align:right}
   .err{color:var(--error);font-size:14px;margin-top:4px;display:none}
+  .req{color:var(--error)}
+  .legend{font-size:14px;color:var(--muted);margin-bottom:14px}
+  .summary{display:none;border:1.5px solid var(--error);color:var(--error);background:#FDF3F2;border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:16px}
+  .summary.on{display:block}
+  .counter.warn{color:var(--error)}
+  .demo-send{font-size:14px;color:var(--muted);text-align:center;margin-top:10px}
+  .valid input[type=text]{border-color:var(--sage)}
   .invalid input[type=text],.invalid textarea{border-color:var(--error)}
   .invalid .err{display:block}
   .check{display:flex;gap:12px;align-items:flex-start;font-size:15px}
@@ -180,12 +214,15 @@
     html{scroll-behavior:auto}
     .js .reveal{opacity:1;transform:none;transition:none}
     .path{--p:1!important}
+    .mnav.open{animation:none}
     *{transition:none!important}
   }
 
   /* Планшет и телефон */
   @media (max-width: 900px){
-    nav.anchors a{display:none}
+    nav.anchors{display:none}
+    .burger{display:block}
+    .hright{gap:8px}
     .quotes{grid-template-columns:1fr 1fr}
     .levels,.reviews,.principles{grid-template-columns:1fr}
     .about{grid-template-columns:1fr;gap:28px}
@@ -211,7 +248,8 @@
     .path::after{transform:scaleY(var(--p,0));transform-origin:center top}
     body{padding-bottom:84px}
     .mbar{display:block}
-    body.bar-on header.top .btn.small{visibility:hidden}
+    .hbtn{display:none}
+    body.bar-on .totop{bottom:92px}
     .path li{display:grid;grid-template-columns:56px 1fr;column-gap:16px;text-align:left;padding-bottom:22px}
     .path .ico{margin:0;grid-row:span 2}
     .path strong{padding-top:4px}
@@ -236,14 +274,28 @@
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#hero">Александр Мисаченко</a>
-    <nav class="anchors" aria-label="Разделы">
-      <a href="#approach">Подход</a>
-      <a href="#about">Обо мне</a>
-      <a href="#formats">Форматы</a>
-      <a href="#faq">Вопросы</a>
-      <button class="btn small" type="button" data-bot="header">Первый шаг</button>
-    </nav>
+    <div class="hright">
+      <nav class="anchors" aria-label="Разделы">
+        <a href="#approach">Подход</a>
+        <a href="#about">Обо мне</a>
+        <a href="#formats">Форматы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <button class="btn small hbtn" type="button" data-bot="header">Первый шаг</button>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Меню разделов" hidden>
+    <div class="wrap">
+      <a href="#recognize">Узнаёте себя?</a>
+      <a href="#approach">Мой подход</a>
+      <a href="#about">Обо мне</a>
+      <a href="#formats">Форматы работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Частые вопросы</a>
+      <button class="btn" type="button" data-bot="menu">Первый шаг — анкета, 5 минут</button>
+    </div>
+  </nav>
 </header>
 
 <main>
@@ -479,9 +531,12 @@
       <button class="linkbtn" type="button" id="privacyBtn" style="padding:0;min-height:auto;font-size:15px">Политика конфиденциальности</button>
     </div>
     <div>Не заменяет медицинскую помощь. Срочная помощь: 112.</div>
-    <div>© 2026 · Демонстрационная версия · v2 (07.12.2026)</div>
+    <div>© 2026 · Демонстрационная версия · v3 (07.12.2026)</div>
   </div>
 </footer>
+
+<!-- v3: кнопка «наверх» -->
+<button class="totop" id="totop" type="button" aria-label="Наверх, к началу страницы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <!-- v2: кнопка внизу экрана телефона -->
 <div class="mbar" id="mbar">
@@ -508,14 +563,16 @@
       <h2 id="formTitle">Написать Александру</h2>
       <p class="hint">Не пишите здесь о диагнозах и лекарствах — это обсудим лично.</p>
       <form id="demoForm" novalidate>
+        <p class="legend"><span class="req">*</span> — обязательные поля</p>
+        <div class="summary" id="summary" role="alert" tabindex="-1"></div>
         <div class="field" id="f-name">
-          <label for="name">Как к вам обращаться</label>
-          <input type="text" id="name" name="name" autocomplete="given-name" maxlength="50" aria-describedby="e-name">
+          <label for="name">Как к вам обращаться <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="given-name" maxlength="50" required aria-required="true" aria-describedby="e-name" placeholder="Например, Анна">
           <div class="err" id="e-name">Введите имя: от 2 до 50 символов.</div>
         </div>
         <div class="field" id="f-contact">
-          <label for="contact">E-mail или Telegram</label>
-          <input type="text" id="contact" name="contact" autocomplete="email" inputmode="email" placeholder="name@example.com или @username" aria-describedby="e-contact">
+          <label for="contact">E-mail или Telegram <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="contact" name="contact" autocomplete="email" inputmode="email" placeholder="name@example.com или @username" required aria-required="true" aria-describedby="e-contact" autocapitalize="off" spellcheck="false">
           <div class="err" id="e-contact">Укажите e-mail (name@example.com) или Telegram (@username).</div>
         </div>
         <div class="field" id="f-msg">
@@ -524,17 +581,19 @@
           <div class="counter" id="msgCount">0 / 500</div>
         </div>
         <div class="field" id="f-consent">
-          <label class="check"><input type="checkbox" id="consent" aria-describedby="e-consent"> <span>Я согласен(на) на обработку моих данных для ответа на обращение. <button type="button" class="linkbtn" data-privacy style="padding:0;min-height:auto;font-size:15px">Политика конфиденциальности</button></span></label>
+          <label class="check"><input type="checkbox" id="consent" required aria-required="true" aria-describedby="e-consent"> <span><span class="req" aria-hidden="true">*</span> Я согласен(на) на обработку моих данных для ответа на обращение. <button type="button" class="linkbtn" data-privacy style="padding:0;min-height:auto;font-size:15px">Политика конфиденциальности</button></span></label>
           <div class="err" id="e-consent">Нужно согласие на обработку данных.</div>
         </div>
         <button class="btn" type="submit" style="width:100%">Отправить</button>
+        <p class="demo-send">Демо-форма: данные никуда не отправляются.</p>
       </form>
     </div>
 
     <div id="viewDone" hidden>
       <div class="success">
         <div class="ok" aria-hidden="true">✓</div>
-        <h2 id="doneTitle" style="padding-right:0">Демо-версия: данные не отправлены и нигде не сохранены.</h2>
+        <h2 id="doneTitle" style="padding-right:0">Демо: данные не отправлены</h2>
+        <p><strong>Ваши ответы нигде не сохранены</strong> — это демонстрационная версия формы.</p>
         <p>В рабочей версии Александр ответит вам в течение [24 часов].</p>
         <div class="actions" style="justify-content:center"><button class="btn" type="button" data-close>Закрыть</button></div>
       </div>
@@ -556,6 +615,27 @@
   var views={bot:'viewBot',form:'viewForm',done:'viewDone',privacy:'viewPrivacy'};
   var titles={bot:'dlgTitle',form:'formTitle',done:'doneTitle',privacy:'privTitle'};
   var opener=null;
+
+  /* v3: меню-«бургер» */
+  var burger=document.getElementById('burger'), mnav=document.getElementById('mnav');
+  function menuOpen(){
+    mnav.hidden=false; mnav.classList.add('open');
+    burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Закрыть меню');
+    var b=document.getElementById('mbar'); if(b){b.classList.remove('show');document.body.classList.remove('bar-on')}
+    setTimeout(function(){mnav.querySelector('a').focus()},20);
+  }
+  function menuClose(focusBack){
+    if(mnav.hidden) return;
+    mnav.hidden=true; mnav.classList.remove('open');
+    burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Открыть меню');
+    if(focusBack) burger.focus();
+    window.dispatchEvent(new Event('scroll'));
+  }
+  burger.addEventListener('click',function(){ mnav.hidden?menuOpen():menuClose(true) });
+  mnav.addEventListener('click',function(e){ if(e.target.closest('a')||e.target.closest('[data-bot]')) menuClose(false) });
+  document.addEventListener('click',function(e){ if(!mnav.hidden&&!e.target.closest('#mnav')&&!e.target.closest('#burger')) menuClose(false) });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!mnav.hidden) menuClose(true) });
+  window.addEventListener('resize',function(){ if(window.innerWidth>900) menuClose(false) });
 
   function show(name){
     Object.keys(views).forEach(function(k){document.getElementById(views[k]).hidden=(k!==name)});
@@ -604,27 +684,48 @@
 
   /* Форма */
   var form=document.getElementById('demoForm'), msg=document.getElementById('msg'), cnt=document.getElementById('msgCount');
-  msg.addEventListener('input',function(){cnt.textContent=msg.value.length+' / 500'});
+  msg.addEventListener('input',function(){cnt.textContent=msg.value.length+' / 500';cnt.classList.toggle('warn',msg.value.length>=450)});
+  var summary=document.getElementById('summary');
+  var names={'f-name':'как к вам обращаться','f-contact':'e-mail или Telegram','f-consent':'согласие на обработку данных'};
   var checks={
     'f-name':function(){var v=document.getElementById('name').value.trim();return v.length>=2&&v.length<=50},
-    'f-contact':function(){var v=document.getElementById('contact').value.trim();return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||/^@[A-Za-z0-9_]{5,32}$/.test(v)},
+    'f-contact':function(){var v=document.getElementById('contact').value.trim();return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^@[A-Za-z0-9_]{5,32}$/.test(v)},
     'f-consent':function(){return document.getElementById('consent').checked}
   };
+  var contactErr=document.getElementById('e-contact');
+  function contactMsg(){
+    var v=document.getElementById('contact').value.trim();
+    if(!v) return 'Укажите e-mail или Telegram, чтобы Александр мог ответить.';
+    if(v.charAt(0)==='@') return 'Имя в Telegram: от 5 до 32 латинских букв, цифр или «_», например @anna_m.';
+    if(v.indexOf('@')<0) return 'Похоже, не хватает «@». Пример: name@example.com или @username.';
+    return 'Проверьте адрес e-mail. Пример: name@example.com.';
+  }
   function setInvalid(id,bad){
     var f=document.getElementById(id); f.classList.toggle('invalid',bad);
+    if(id==='f-contact'&&bad) contactErr.textContent=contactMsg();
+    if(id!=='f-consent') f.classList.toggle('valid',!bad&&f.querySelector('input').value.trim()!=='');
     var inp=f.querySelector('input'); if(inp) inp.setAttribute('aria-invalid',bad?'true':'false');
   }
   Object.keys(checks).forEach(function(id){
     var inp=document.getElementById(id).querySelector('input');
     ['input','change'].forEach(function(ev){inp.addEventListener(ev,function(){
-      if(document.getElementById(id).classList.contains('invalid')&&checks[id]()) setInvalid(id,false);
+      if(document.getElementById(id).classList.contains('invalid')&&checks[id]()){setInvalid(id,false);updSummary()}
     })});
+    /* проверка при уходе из поля, если в нём что-то введено */
+    if(inp.type==='text') inp.addEventListener('blur',function(){ if(inp.value.trim()!=='') setInvalid(id,!checks[id]()) });
   });
-  function resetForm(){form.reset();cnt.textContent='0 / 500';Object.keys(checks).forEach(function(id){setInvalid(id,false)})}
+  function updSummary(){
+    var bad=Object.keys(checks).filter(function(id){return document.getElementById(id).classList.contains('invalid')});
+    if(!bad.length){summary.classList.remove('on');summary.textContent='';return}
+    summary.textContent='Проверьте: '+bad.map(function(id){return names[id]}).join(', ')+'.';
+    summary.classList.add('on');
+  }
+  function resetForm(){form.reset();cnt.textContent='0 / 500';cnt.classList.remove('warn');Object.keys(checks).forEach(function(id){setInvalid(id,false);document.getElementById(id).classList.remove('valid')});updSummary()}
   form.addEventListener('submit',function(e){
     e.preventDefault(); /* ДЕМО: никакой отправки */
     var firstBad=null;
     Object.keys(checks).forEach(function(id){var bad=!checks[id]();setInvalid(id,bad);if(bad&&!firstBad)firstBad=id});
+    updSummary();
     if(firstBad){document.getElementById(firstBad).querySelector('input').focus();return}
     resetForm();
     show('done');
@@ -673,17 +774,25 @@
     var vh=window.innerHeight;
     var heroGone=heroBtn.getBoundingClientRect().bottom<0;
     var fr=final.getBoundingClientRect(); var finalSeen=fr.top<vh&&fr.bottom>0;
-    var show=heroGone&&!finalSeen&&!overlay.classList.contains('open');
+    var show=heroGone&&!finalSeen&&!overlay.classList.contains('open')&&mnav.hidden;
     bar.classList.toggle('show',show);
     document.body.classList.toggle('bar-on',show);
   }
 
+  /* v3: кнопка «наверх» */
+  var totop=document.getElementById('totop');
+  function updTop(){ totop.classList.toggle('show', window.scrollY>window.innerHeight*1.5 && !overlay.classList.contains('open')) }
+  totop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    document.querySelector('.brand').focus({preventScroll:true});
+  });
+
   var ticking=false;
-  function onScroll(){ if(ticking) return; ticking=true; requestAnimationFrame(function(){ticking=false;fillPath();updBar()}) }
+  function onScroll(){ if(ticking) return; ticking=true; requestAnimationFrame(function(){ticking=false;fillPath();updBar();updTop()}) }
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll);
   new MutationObserver(updBar).observe(overlay,{attributes:true,attributeFilter:['class']});
-  fillPath(); updBar();
+  fillPath(); updBar(); updTop();
 })();
 </script>
 </body>
