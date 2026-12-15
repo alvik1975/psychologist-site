@@ -243,6 +243,14 @@
     .dialog{padding:28px 20px 22px}
   }
 
+  /* v4: дипломы и сертификаты, бесплатная первая встреча */
+  .docs-note{font-size:15px;color:var(--muted);margin:4px 0 12px}
+  .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+  .doc{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px;text-decoration:none}
+  .doc img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}
+  .doc:hover img,.doc:focus-visible img{border-color:var(--accent)}
+  .format.free{grid-column:1/-1}
+
   /* v4: переключатель языков */
   .lang{position:relative;flex:none}
   .lang summary{list-style:none;display:flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font:600 15px/1 var(--sans);color:var(--head);background:var(--card)}
