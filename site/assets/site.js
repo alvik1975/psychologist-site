@@ -33,7 +33,7 @@
   window.addEventListener('resize',function(){ if(window.innerWidth>900) menuClose(false) });
 
   function show(name){
-    Object.keys(views).forEach(function(k){document.getElementById(views[k]).hidden=(k!==name)});
+    Object.keys(views).forEach(function(k){var v=document.getElementById(views[k]); if(v) v.hidden=(k!==name)});
     dialog.setAttribute('aria-labelledby',titles[name]);
     var first=dialog.querySelector('#'+views[name]+' input, #'+views[name]+' .btn');
     setTimeout(function(){(first||dialog.querySelector('.close')).focus()},20);
